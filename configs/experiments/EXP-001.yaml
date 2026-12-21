@@ -2,7 +2,7 @@ experiment_id: EXP-001
 title: Controlled Graph Aggregation Benchmark
 status: COMPLETED_EXECUTED_RESULTS_RECORDED
 mode_policy:
-  real_execution_enabled: true
+  real_execution_enabled: false
   mock_allowed: false
 benchmark_manifest: benchmarks/manifests/EXP-001-v1.json
 candidate_generator_config: configs/models/EXP-001.yaml

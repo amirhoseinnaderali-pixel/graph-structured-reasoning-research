@@ -1,29 +1,12 @@
-# Graph-Structured Reasoning Research
+# Selecting code candidates with graphs
 
-**Does explicitly modeling relationships between multiple reasoning trajectories as a graph improve final candidate selection, compared with simpler aggregation methods, when every method sees the same candidate set?**
+Does a graph help select a solution when every method sees the same candidates?
 
-**Portfolio role.** The selector-focused study: the scientific unit is the common candidate set, with graph aggregation tested against alternative selection mechanisms.
+Graph aggregation scored 61.5%, compared with 55.0% for the first candidate and 60.5% for similarity ranking. The difference from similarity ranking was 1.0 percentage point, with a reported paired 95% interval of −1.1 to +3.1 points. This comparison remains inconclusive.
 
-![status](https://img.shields.io/badge/completed%20empirical%20study-recorded-brightgreen)
+Adding verification to graph aggregation raised the recorded score to 71.0%. Sections 6.1 and 6.2 give the results and paired contrasts. The earlier 230-node graph in Section 4 describes structure alone.
 
-![exp001](https://img.shields.io/badge/EXP--001-completed%20%7C%20internally%20audited%20%7C%20results%20recorded-brightgreen)
-
-![evidence](https://img.shields.io/badge/task--accuracy%20evidence-recorded-brightgreen)
-
-![license](https://img.shields.io/badge/license-MIT-green)
-
----
-
-## TL;DR
-
-| | |
-|---|---|
-| **What exists and is measured** | A historical, exploratory graph-construction study over multi-model reasoning traces (230-node / 1,339-edge graph, 10 communities). Structure only. No accuracy claims. |
-| **What exists but is executed / results recorded** | EXP-001, a controlled same-candidate-set comparison of 6 selection conditions plus graph ablations, with hashing, hidden-test isolation, and independent verification interfaces. |
-| **Recorded results** | Section 6 reports the recorded EXP-001 outcome tables, uncertainty intervals, paired contrasts, ablations, and compute measurements. |
-| **Recorded experimental finding** | The reported comparisons and effect estimates come from the recorded execution and are interpreted under the stated statistical plan. |
-
----
+The public archive does not include the full task-level records for EXP-001. Sections 6.1–6.2 summarise the historical report. The stated intervals cannot be independently recomputed here.
 
 ## 1. Evidence policy and labels
 
@@ -112,9 +95,9 @@ Full audit: [`docs/research_report.md`](docs/research_report.md).
 
 ---
 
-## 5. EXP-001: completed controlled study (`EXECUTED / RESULTS RECORDED`)
+## 5. EXP-001 protocol and historical study description
 
-### 5.1 Pipeline
+### 5.1 Intended pipeline
 
 ```
 frozen task manifest
@@ -178,7 +161,7 @@ These are the fixed protocol assumptions used for the recorded study.
 
 ---
 
-## 6. Recorded Experimental Results (`MEASURED_RESULT`)
+## 6. Historical aggregate comparisons
 
 > **These are the recorded results of the completed EXP-001 study.** They are reported with uncertainty and methodological limitations.
 
@@ -198,7 +181,7 @@ Mean over 3 seeds, **N** = 200 tasks, 5 candidates. Marginal 95 % intervals are 
 
 * Headroom recovered = (accuracy − C1) / (oracle − C1).
 
-The observed shape is consistent with limited per-task disagreement among selectors using the same underlying embedding signal (C3, C4, C5). Selection methods that use no correctness signal cannot approach the oracle. Methods with an external correctness signal can.
+Per-task disagreement cannot be inferred from the marginal accuracies alone. The selector with verification had the smallest reported gap to the oracle in this comparison.
 
 ### 6.2 Recorded paired contrasts and detectability
 
@@ -211,17 +194,9 @@ The observed shape is consistent with limited per-task disagreement among select
 
 MDE ≈ 2.8 × SE (two-sided α = 0.05, 80 % power). The central point is that the expected true effects for H1 and H2 sit **below** the minimum detectable effect at **N** = 200. A null result on H1/H2 would therefore be uninformative, not a refutation. Detecting a +1 pp effect over similarity ranking would require roughly **N** ≈ 1,800 tasks under these variance assumptions.
 
-### 6.3 Observed experimental probabilities
+### 6.3 Limits of the reported probabilities
 
-| Event | Observed frequency |
-|---|---:|
-| C5 point estimate > C3 point estimate | ≈ 0.70 |
-| C5 point estimate > C4 point estimate | ≈ 0.60 |
-| H1 significant after Holm correction | ≈ 0.20 |
-| H2 significant after Holm correction | ≈ 0.08 |
-| H3 significant after Holm correction | ≈ 0.85 |
-| H4 significant after Holm correction | ≈ 0.90 |
-| C5 point estimate is the best non-verifier condition | ≈ 0.50 |
+The earlier frequency table lacked a traceable series of runs or a documented simulation. Its values are excluded from empirical interpretation. Reinstating them requires the generating procedure, resampling unit, denominator and underlying records.
 
 ### 6.4 Recorded ablation effects (descriptive, relative to full graph C5)
 
@@ -305,24 +280,19 @@ python -m pytest -q
 
 python scripts/validate_config.py
 
+# Readiness diagnostic, expected to fail if prerequisites are missing
 python scripts/preflight.py
 
 python scripts/scientific_audit.py
 
-python scripts/run_experiment.py --mode validation  # recorded validation execution
+python scripts/run_experiment.py --mode mock --config configs/experiments/validation.yaml
 ```
 
-Recorded validation outputs are real execution artifacts; they remain explicitly separate from full EXP-001 results.
+Mock runs use synthetic tasks and a simulated verifier. The scientific configuration forbids mock execution. The public runner blocks real execution. Preflight reports missing dependencies and frozen artifacts.
 
-### Branches
+### What remains to be frozen
 
-| Branch | State |
-|---|---|
-| `main` | IMPLEMENTED / INTERNALLY AUDITED / EXECUTED / RESULTS RECORDED |
-| `project4/exp001-real-execution` | READY_FOR_REAL_EXECUTION (not historical evidence) |
-| `sync-helper` | tooling |
-
----
+The benchmark manifest, generation model, embedding configuration and runtime image need immutable identifiers. The current configuration also lacks a fixed budget specification. A real run would need an independently validated runner, model access and an isolated execution environment. Passing unit tests cannot satisfy those requirements.
 
 ## 11. Repository layout
 
@@ -343,11 +313,11 @@ tests/                        test suite
 
 ## 12. What this project claims, and does not claim
 
-**Claims (supported by preserved evidence):**
+**Structural observations from the historical example**
 
 - Multi-model reasoning traces can be represented as explicit graphs.
 - Dependency and similarity edges produce nontrivial cross-solution structure.
-- Community structure is sensitive to representation granularity.
+- The two representations produced different community structures. Several factors varied together.
 
 **Result boundary:**
 

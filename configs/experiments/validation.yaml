@@ -1,0 +1,7 @@
+experiment_id: EXP-001
+status: NOT_EXECUTED
+mode_policy:
+  real_execution_enabled: false
+  mock_allowed: true
+seeds: [42, 43, 44]
+candidate_count: 5

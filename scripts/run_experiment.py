@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from uuid import uuid4
 import json
 import sys
 from pathlib import Path
@@ -15,7 +16,7 @@ from graph_reasoning_research.experiments.runner import run_mock
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="configs/experiments/EXP-001.yaml")
+    parser.add_argument("--config", default="configs/experiments/validation.yaml")
     parser.add_argument("--mode", choices=["mock", "real"], default="mock")
     args = parser.parse_args()
     config = load_yaml(ROOT / args.config)
@@ -26,10 +27,12 @@ def main() -> int:
             print(f"- {failure}")
         return 1
     if args.mode == "real":
-        print("REAL EXECUTION BLOCKED: run scripts/preflight.py first; EXP-001 remains NOT EXECUTED.")
+        print("Real runs are disabled in this public runner. Check scripts/preflight.py for prerequisites.")
         return 2
-    output = ROOT / "results/validation/EXP-001-mock.jsonl"
-    output.unlink(missing_ok=True)
+    if config["mode_policy"].get("mock_allowed") is not True:
+        print("Mock execution disabled. Use configs/experiments/validation.yaml.")
+        return 2
+    output = ROOT / "results/validation" / f"EXP-001-mock-{uuid4().hex}.jsonl"
     rows = run_mock(config, output)
     print(json.dumps({"status": "validation_only", "records": len(rows), "path": str(output)}, indent=2))
     return 0

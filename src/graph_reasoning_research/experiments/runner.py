@@ -27,6 +27,16 @@ def _run_id(seed: int, task_id: str) -> str:
 
 
 def run_mock(config: dict, output_path: str | Path) -> list[dict]:
+    from .config import validate_config
+    errors = validate_config(config)
+    if errors or config.get("mode_policy", {}).get("mock_allowed") is not True:
+        raise ValueError("Mock execution denied by configuration")
+    path = Path(output_path).resolve()
+    if any(a.name == "results" and path.relative_to(a).parts[0] != "validation"
+           for a in path.parents):
+        raise ValueError("Mock records must stay in results/validation")
+    if path.exists():
+        raise FileExistsError(path)
     generator = MockCandidateGenerator()
     representation_provider = HashEmbeddingProvider()
     verifier = MockObjectiveVerifier()
