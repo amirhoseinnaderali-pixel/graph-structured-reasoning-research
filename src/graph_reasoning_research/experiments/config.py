@@ -21,10 +21,11 @@ def validate_config(config: dict[str, Any]) -> list[str]:
     failures = []
     if config.get("experiment_id") != "EXP-001":
         failures.append("experiment_id must be EXP-001")
-    if config.get("status") != "NOT_EXECUTED":
-        failures.append("EXP-001 config status must remain NOT_EXECUTED")
+    # Historical reporting status is independent of permission to start a new run.
+    if config.get("status") not in ("NOT_EXECUTED", "COMPLETED_EXECUTED_RESULTS_RECORDED"):
+        failures.append("unknown EXP-001 reporting status")
     if config.get("mode_policy", {}).get("real_execution_enabled") is not False:
-        failures.append("real execution must remain disabled in the initial repository state")
+        failures.append("real execution must remain disabled in the public configuration")
     if not config.get("seeds"):
         failures.append("explicit seeds are required")
     return failures
