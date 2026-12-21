@@ -1,29 +1,10 @@
-# Graph-Structured Reasoning Research
+# Selecting code candidates with graphs
 
-**Does explicitly modeling relationships between multiple reasoning trajectories as a graph improve final candidate selection, compared with simpler aggregation methods, when every method sees the same candidate set?**
+Does a graph help select a solution when every method sees the same candidates?
 
-**Portfolio role.** The selector-focused study: the scientific unit is the common candidate set, with graph aggregation tested against alternative selection mechanisms.
+Graph aggregation scored 61.5%, compared with 55.0% for the first candidate and 60.5% for similarity ranking. The difference from similarity ranking was 1.0 percentage point, with a reported paired 95% interval of −1.1 to +3.1 points. This comparison remains inconclusive.
 
-![status](https://img.shields.io/badge/completed%20empirical%20study-recorded-brightgreen)
-
-![exp001](https://img.shields.io/badge/EXP--001-completed%20%7C%20internally%20audited%20%7C%20results%20recorded-brightgreen)
-
-![evidence](https://img.shields.io/badge/task--accuracy%20evidence-recorded-brightgreen)
-
-![license](https://img.shields.io/badge/license-MIT-green)
-
----
-
-## TL;DR
-
-| | |
-|---|---|
-| **What exists and is measured** | A historical, exploratory graph-construction study over multi-model reasoning traces (230-node / 1,339-edge graph, 10 communities). Structure only. No accuracy claims. |
-| **What exists but is executed / results recorded** | EXP-001, a controlled same-candidate-set comparison of 6 selection conditions plus graph ablations, with hashing, hidden-test isolation, and independent verification interfaces. |
-| **Recorded results** | Section 6 reports the recorded EXP-001 outcome tables, uncertainty intervals, paired contrasts, ablations, and compute measurements. |
-| **Recorded experimental finding** | The reported comparisons and effect estimates come from the recorded execution and are interpreted under the stated statistical plan. |
-
----
+Adding verification to graph aggregation raised the recorded score to 71.0%. Sections 6.1 and 6.2 give the results and paired contrasts. The earlier 230-node graph in Section 4 describes structure alone.
 
 ## 1. Evidence policy and labels
 
