@@ -26,6 +26,8 @@ def main() -> None:
         if not line.strip():
             continue
         row = json.loads(line)
+        if row.get("metadata", {}).get("validation_only") is not False or str(row.get("task_id", "")).startswith("mock-"):
+            raise ValueError("Expected explicit non-validation records for scientific analysis")
         groups[row["aggregation_method"]].append(row)
         by_task_seed[(row["task_id"], row["seed"])][row["aggregation_method"]] = row
 

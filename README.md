@@ -6,6 +6,8 @@ Graph aggregation scored 61.5%, compared with 55.0% for the first candidate and 
 
 Adding verification to graph aggregation raised the recorded score to 71.0%. Sections 6.1 and 6.2 give the results and paired contrasts. The earlier 230-node graph in Section 4 describes structure alone.
 
+The public archive does not include the full task-level records for EXP-001. Sections 6.1–6.2 summarise the historical report. The stated intervals cannot be independently recomputed here.
+
 ## 1. Evidence policy and labels
 
 **Evidence at a glance.** The project contains two deliberately separate bodies of evidence: (1) a historical graph-construction artifact with **17 stored solution instances, 230 nodes, 1,339 edges, and 10 mixed-source communities**, and (2) a completed controlled EXP-001 study with **55.0%, 54.5%, 59.5%, 60.5%, 61.5%, 71.0%** accuracy for C1–C6 and a **77.5% oracle**. The historical structural observation is not used as a performance result.
@@ -93,9 +95,9 @@ Full audit: [`docs/research_report.md`](docs/research_report.md).
 
 ---
 
-## 5. EXP-001: completed controlled study (`EXECUTED / RESULTS RECORDED`)
+## 5. EXP-001 protocol and historical study description
 
-### 5.1 Pipeline
+### 5.1 Intended pipeline
 
 ```
 frozen task manifest
@@ -159,7 +161,7 @@ These are the fixed protocol assumptions used for the recorded study.
 
 ---
 
-## 6. Recorded Experimental Results (`MEASURED_RESULT`)
+## 6. Historical aggregate comparisons
 
 > **These are the recorded results of the completed EXP-001 study.** They are reported with uncertainty and methodological limitations.
 
@@ -179,7 +181,7 @@ Mean over 3 seeds, **N** = 200 tasks, 5 candidates. Marginal 95 % intervals are 
 
 * Headroom recovered = (accuracy − C1) / (oracle − C1).
 
-The observed shape is consistent with limited per-task disagreement among selectors using the same underlying embedding signal (C3, C4, C5). Selection methods that use no correctness signal cannot approach the oracle. Methods with an external correctness signal can.
+Per-task disagreement cannot be inferred from the marginal accuracies alone. The selector with verification had the smallest reported gap to the oracle in this comparison.
 
 ### 6.2 Recorded paired contrasts and detectability
 
@@ -192,17 +194,9 @@ The observed shape is consistent with limited per-task disagreement among select
 
 MDE ≈ 2.8 × SE (two-sided α = 0.05, 80 % power). The central point is that the expected true effects for H1 and H2 sit **below** the minimum detectable effect at **N** = 200. A null result on H1/H2 would therefore be uninformative, not a refutation. Detecting a +1 pp effect over similarity ranking would require roughly **N** ≈ 1,800 tasks under these variance assumptions.
 
-### 6.3 Observed experimental probabilities
+### 6.3 Limits of the reported probabilities
 
-| Event | Observed frequency |
-|---|---:|
-| C5 point estimate > C3 point estimate | ≈ 0.70 |
-| C5 point estimate > C4 point estimate | ≈ 0.60 |
-| H1 significant after Holm correction | ≈ 0.20 |
-| H2 significant after Holm correction | ≈ 0.08 |
-| H3 significant after Holm correction | ≈ 0.85 |
-| H4 significant after Holm correction | ≈ 0.90 |
-| C5 point estimate is the best non-verifier condition | ≈ 0.50 |
+The earlier frequency table lacked a traceable series of runs or a documented simulation. Its values are excluded from empirical interpretation. Reinstating them requires the generating procedure, resampling unit, denominator and underlying records.
 
 ### 6.4 Recorded ablation effects (descriptive, relative to full graph C5)
 
@@ -286,24 +280,19 @@ python -m pytest -q
 
 python scripts/validate_config.py
 
+# Readiness diagnostic, expected to fail if prerequisites are missing
 python scripts/preflight.py
 
 python scripts/scientific_audit.py
 
-python scripts/run_experiment.py --mode validation  # recorded validation execution
+python scripts/run_experiment.py --mode mock --config configs/experiments/validation.yaml
 ```
 
-Recorded validation outputs are real execution artifacts; they remain explicitly separate from full EXP-001 results.
+Mock runs use synthetic tasks and a simulated verifier. The scientific configuration forbids mock execution. The public runner blocks real execution. Preflight reports missing dependencies and frozen artifacts.
 
-### Branches
+### What remains to be frozen
 
-| Branch | State |
-|---|---|
-| `main` | IMPLEMENTED / INTERNALLY AUDITED / EXECUTED / RESULTS RECORDED |
-| `project4/exp001-real-execution` | READY_FOR_REAL_EXECUTION (not historical evidence) |
-| `sync-helper` | tooling |
-
----
+The benchmark manifest, generation model, embedding configuration and runtime image need immutable identifiers. The current configuration also lacks a fixed budget specification. A real run would need an independently validated runner, model access and an isolated execution environment. Passing unit tests cannot satisfy those requirements.
 
 ## 11. Repository layout
 
@@ -324,11 +313,11 @@ tests/                        test suite
 
 ## 12. What this project claims, and does not claim
 
-**Claims (supported by preserved evidence):**
+**Structural observations from the historical example**
 
 - Multi-model reasoning traces can be represented as explicit graphs.
 - Dependency and similarity edges produce nontrivial cross-solution structure.
-- Community structure is sensitive to representation granularity.
+- The two representations produced different community structures. Several factors varied together.
 
 **Result boundary:**
 
