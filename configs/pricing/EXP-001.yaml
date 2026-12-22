@@ -1,4 +1,0 @@
-experiment_id: EXP-001
-status: UNAVAILABLE
-reason: No verified pricing source has been frozen for the selected inference provider.
-monetary_cost_reporting: disabled_until_frozen
